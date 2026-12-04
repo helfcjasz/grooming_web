@@ -1,8 +1,8 @@
 function VisitRow({ visit, onDelete }) {
   return (
     <tr>
-      <td dangerouslySetInnerHTML={{ __html: visit.catName }} />
-      {/*<td>{visit.catName}</td>*/}
+      
+      <td>{visit.catName}</td>
       <td>{visit.catBreed}</td>
       <td>{visit.serviceType}</td>
       <td>{visit.serviceDate}</td>

@@ -33,9 +33,23 @@ app.get('/api/items', async(req, res) => {
 app.post('/api/items', async (req, res) => {
   const { catName, catBreed, serviceType, serviceDate, serviceTime, catMass, agr_confirmation } = req.body;
 
-  if (!catName || catName.trim() === '') {
-    return res.status(400).json({ error: "Поле catName є обов'язковим" });
+  if (!catName || catName.trim() === '' || catName.length > 100) {
+    return res.status(400).json({ error: 'Кличка кота обовʼязкова, до 100 символів' });
   }
+
+  if (catBreed.length > 100) {
+    return res.status(400).json({ error: 'Порода кота не може перевищувати 100 символів' });
+  }
+
+  if (
+    /[<>]/.test(catName) ||
+    (catBreed && /[<>]/.test(catBreed)) ||
+    (serviceType && /[<>]/.test(serviceType))
+  ) {
+    return res.status(400).json({ error: 'Поля не можуть містити символи < і >' });
+  }
+
+
 
   if (!catMass || catMass < 1 || catMass > 20) {
     return res.status(400).json({ error: 'Вага кота має бути від 1 до 20 кг' });

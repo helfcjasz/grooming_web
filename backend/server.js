@@ -19,8 +19,8 @@ app.get('/api/health', (req, res) => {
 
 app.get('/api/items', async(req, res) => {
   try{
-    const db_response = await pool.query('SELECT * FROM lab7_visits ORDER BY id');
-    res.json(db_response.rows)
+    const result = await pool.query('SELECT * FROM lab7_visits ORDER BY id');
+    res.json(result.rows)
   }catch(err){
     console.error(err);
     res.status(500).json({error: "error at receiving data"})

@@ -101,6 +101,22 @@ app.delete('/api/items/:id', async (req, res) => {
 });
 
 
+app.get('/api/search', async (req, res) => {
+  const q = req.query.q || '';
+
+  try {
+    const sql = `select * from lab7_visits where "catName" ilike '%${q}%'`;
+    console.log('Виконується SQL:', sql);
+
+    const result = await pool.query(sql);
+    res.json(result.rows);
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Помилка пошуку' });
+  }
+});
+
+
 
 
 
